@@ -1,5 +1,5 @@
 
-name: Deploy MyPortfoliyo to GitHub Pages
+name: Deploy Both Portfolios to GitHub Pages
 
 on:
   push:
@@ -31,10 +31,16 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload MyPortfoliyo
+      - name: Prepare Both Portfolios
+        run: |
+          mkdir -p _site/advance-ui
+          cp -R MyPortfoliyo/. _site/
+          cp -R "Advance UI"/. _site/advance-ui/
+
+      - name: Upload Both Portfolios
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./MyPortfoliyo
+          path: ./_site
 
       - name: Deploy to GitHub Pages
         id: deployment
